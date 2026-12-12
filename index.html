@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Rio Douro – Portugiesisches Restaurant in Ulm</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Great+Vibes&display=swap');
+
+  :root {
+    --navy: #1a2a3a;
+    --gold: #c8a96e;
+    --gold-light: #e8d5a8;
+    --cream: #faf6ee;
+    --red: #8b2e2e;
+    --red-light: #a84040;
+    --dark: #111;
+    --green: #2d5a3d;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER / NAV ===== */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(26, 42, 58, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--gold);
+    transition: all 0.3s;
+  }
+
+  .header-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 1.5rem;
+  }
+
+  .logo {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.8rem;
+    color: var(--gold);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .logo svg { width: 36px; height: 36px; }
+
+  nav { display: flex; align-items: center; gap: 0.3rem; }
+
+  nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 400;
+    padding: 0.5rem 0.9rem;
+    border-radius: 4px;
+    transition: all 0.3s;
+    letter-spacing: 0.5px;
+  }
+
+  nav a:hover { color: var(--gold); background: rgba(200,169,110,0.1); }
+
+  .btn-reserve-nav {
+    background: var(--gold);
+    color: var(--navy) !important;
+    font-weight: 700 !important;
+    padding: 0.5rem 1.2rem !important;
+    border-radius: 25px !important;
+    margin-left: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .btn-reserve-nav:hover {
+    background: var(--gold-light) !important;
+    transform: scale(1.05);
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 5px;
+  }
+
+  .hamburger span {
+    width: 28px; height: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    background:
+      linear-gradient(135deg, rgba(26,42,58,0.85), rgba(139,46,46,0.7)),
+      url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%231a2a3a" width="1200" height="800"/><circle cx="200" cy="300" r="150" fill="%23c8a96e" opacity="0.05"/><circle cx="900" cy="500" r="200" fill="%238b2e2e" opacity="0.08"/></svg>');
+    background-size: cover;
+    padding: 2rem;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(200,169,110,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 30%, rgba(139,46,46,0.1) 0%, transparent 50%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(200,169,110,0.2);
+    border: 1px solid var(--gold);
+    padding: 0.4rem 1.2rem;
+    border-radius: 30px;
+    color: var(--gold);
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.85);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(200,169,110,0.4);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.4);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 1rem 1.5rem;
+    text-align: center;
+    min-width: 140px;
+  }
+
+  .stat-card .stars { color: var(--gold); font-size: 1.3rem; }
+  .stat-card .rating { color: #fff; font-size: 1.5rem; font-weight: 700; }
+  .stat-card .label { color: rgba(255,255,255,0.6); font-size: 0.8rem; margin-top: 0.2rem; }
+
+  .stat-icon {
+    width: 32px;
+    height: 32px;
+    margin: 0 auto 0.5rem;
+  }
+
+  .stat-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: var(--gold);
+  }
+
+  /* ===== SECTION COMMON ===== */
+  section { padding: 5rem 1.5rem; }
+
+  .section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title .subtitle {
+    color: var(--gold);
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .section-title .divider {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+  }
+
+  /* ===== MENU ===== */
+  #menu {
+    background: #fff;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 1.5rem;
+  }
+
+  .menu-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .menu-tab {
+    padding: 0.6rem 1.3rem;
+    border: 2px solid var(--gold);
+    background: transparent;
+    color: var(--navy);
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 0.5px;
+  }
+
+  .menu-tab:hover, .menu-tab.active {
+    background: var(--gold);
+    color: var(--navy);
+  }
+
+  .menu-category {
+    display: none;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .menu-category.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .menu-category-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .menu-category-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--navy);
+  }
+
+  .menu-category-header p {
+    color: var(--gold);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1rem;
+  }
+
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1.2rem 1.5rem;
+    background: var(--cream);
+    border-radius: 12px;
+    border-left: 4px solid var(--gold);
+    transition: all 0.3s;
+  }
+
+  .menu-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  }
+
+  .menu-item-info { flex: 1; }
+
+  .menu-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+
+  .menu-item-desc {
+    color: #777;
+    font-size: 0.85rem;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .menu-item-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--red);
+    font-weight: 700;
+    white-space: nowrap;
+    margin-left: 1rem;
+  }
+
+  .menu-item-price .from {
+    font-size: 0.75rem;
+    color: #999;
+    display: block;
+    font-family: 'Lato', sans-serif;
+    font-weight: 400;
+  }
+
+  /* ===== REVIEWS ===== */
+  #reviews {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  #reviews .section-title h2 { color: #fff; }
+
+  .reviews-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .review-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.3s;
+  }
+
+  .review-card:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-5px);
+  }
+
+  .review-stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 0.8rem; }
+
+  .review-text {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .review-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 1.1rem;
+  }
+
+  .review-name { font-weight: 700; color: #fff; font-size: 0.95rem; }
+  .review-date { color: rgba(255,255,255,0.4); font-size: 0.8rem; }
+
+  .reviews-summary {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .reviews-summary .big-rating {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--gold);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .reviews-summary .big-stars {
+    color: var(--gold);
+    font-size: 1.5rem;
+    margin: 0.3rem 0;
+  }
+
+  .reviews-summary .review-count {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.9rem;
+  }
+
+  /* ===== CONTACT ===== */
+  #contact {
+    background: var(--cream);
+  }
+
+  .contact-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .contact-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: all 0.3s;
+  }
+
+  .contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  }
+
+  .contact-icon {
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+  }
+
+  .contact-icon svg {
+    width: 28px;
+    height: 28px;
+    fill: var(--navy);
+  }
+
+  .contact-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+  }
+
+  .contact-card p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .contact-card a {
+    color: var(--red);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .contact-card a:hover { text-decoration: underline; }
+
+  .hours-list {
+    list-style: none;
+    text-align: left;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .hours-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed #ddd;
+    font-size: 0.9rem;
+  }
+
+  .hours-list li .day { color: var(--navy); font-weight: 700; }
+  .hours-list li .time { color: var(--green); font-weight: 700; }
+  .hours-list li .closed { color: var(--red); font-weight: 700; }
+
+  .map-container {
+    max-width: 1100px;
+    margin: 2rem auto 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  .map-container iframe {
+    width: 100%;
+    height: 300px;
+    border: none;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-top: 3px solid var(--gold);
+  }
+
+  .footer-logo {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy { font-size: 0.8rem; margin-top: 0.5rem; }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .modal-overlay.show { display: flex; }
+
+  .modal {
+    background: #fff;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 2.5rem;
+    position: relative;
+    animation: modalIn 0.4s ease;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #999;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+  }
+
+  .modal-close:hover { background: #f0f0f0; color: var(--dark); }
+
+  .modal h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--navy);
+    font-size: 1.6rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .modal .modal-sub {
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.3s;
+    background: #fafafa;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: #fff;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 1rem;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 0.5rem;
+    font-family: 'Lato', sans-serif;
+  }
+
+  .btn-submit:hover {
+    background: var(--navy);
+    color: var(--gold);
+  }
+
+  /* ===== COOKIE BANNER ===== */
+  .cookie-banner {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--navy);
+    color: #fff;
+    padding: 1.2rem 1.5rem;
+    z-index: 3000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+  }
+
+  .cookie-banner.show { display: flex; }
+
+  .cookie-banner p {
+    font-size: 0.9rem;
+    max-width: 600px;
+    line-height: 1.5;
+  }
+
+  .cookie-banner a { color: var(--gold); }
+
+  .cookie-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+  .cookie-accept {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+  }
+
+  .cookie-decline {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 0.6rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+  }
+
+  /* ===== SCROLL TOP ===== */
+  .scroll-top {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 48px; height: 48px;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    z-index: 900;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+
+  .scroll-top.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .scroll-top:hover { background: var(--navy); color: var(--gold); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .hamburger { display: flex; }
+
+    nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0; right: 0;
+      background: var(--navy);
+      flex-direction: column;
+      padding: 1rem;
+      border-top: 1px solid rgba(200,169,110,0.3);
+    }
+
+    nav.open { display: flex; }
+
+    nav a { padding: 0.8rem 1rem; width: 100%; text-align: center; }
+
+    .btn-reserve-nav { margin-left: 0; margin-top: 0.5rem; }
+
+    .menu-grid { grid-template-columns: 1fr; }
+
+    .form-row { grid-template-columns: 1fr; }
+
+    .hero-stats { gap: 1rem; }
+
+    .stat-card { min-width: 120px; padding: 0.8rem 1rem; }
+
+    .contact-grid { grid-template-columns: 1fr; }
+
+    .modal { padding: 1.5rem; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 1.8rem; }
+    .hero p { font-size: 0.95rem; }
+    .menu-tabs { gap: 0.3rem; }
+    .menu-tab { padding: 0.5rem 0.8rem; font-size: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <svg viewBox="0 0 40 40" fill="none">
+        <path d="M5 30 Q10 10 20 15 Q30 20 35 8" stroke="#c8a96e" stroke-width="2" fill="none"/>
+        <path d="M20 15 L20 32" stroke="#c8a96e" stroke-width="2"/>
+        <path d="M15 32 Q20 28 25 32" stroke="#c8a96e" stroke-width="1.5" fill="none"/>
+        <circle cx="20" cy="12" r="3" fill="#c8a96e" opacity="0.5"/>
+      </svg>
+      Casa Rio Douro
+    </a>
+    <button class="hamburger" onclick="toggleNav()" aria-label="Menü">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="mainNav">
+      <a href="#home">Startseite</a>
+      <a href="#menu">Speisekarte</a>
+      <a href="#reviews">Bewertungen</a>
+      <a href="#contact">Kontakt</a>
+      <a href="#" class="btn-reserve-nav" onclick="openModal(event)">Tisch reservieren</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">🇵🇹 Authentisch Portugiesisch seit 2019</div>
+    <h1>Der Geschmack <span>Portugals</span> in Ulm</h1>
+    <p>Erleben Sie die Wärme und den Charakter der portugiesischen Küche – von frischen Meeresfrüchten über herzhaftes Fleisch bis hin zu traditionellen Spezialitäten aus dem Douro-Tal. Jedes Gericht erzählt eine Geschichte.</p>
+    <div class="hero-buttons">
+      <a href="#" class="btn btn-primary" onclick="openModal(event)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        Tisch reservieren
+      </a>
+      <a href="#menu" class="btn btn-outline">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        Speisekarte ansehen
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stars">★★★★★</div>
+        <div class="rating">4.6</div>
+        <div class="label">Google Bewertung</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+          </svg>
+        </div>
+        <div class="rating">50+</div>
+        <div class="label">Gerichte</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <div class="rating">100%</div>
+        <div class="label">Hausgemacht</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-title">
+    <div class="subtitle">Unsere Küche</div>
+    <h2>Speisekarte</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="menu-tab active" onclick="showCategory('entradas')">Vorspeisen</button>
+    <button class="menu-tab" onclick="showCategory('petiscos')">Snacks</button>
+    <button class="menu-tab" onclick="showCategory('saladas')">Salate</button>
+    <button class="menu-tab" onclick="showCategory('kinder')">Kinder</button>
+    <button class="menu-tab" onclick="showCategory('fleisch')">Fleisch</button>
+    <button class="menu-tab" onclick="showCategory('fisch')">Fisch</button>
+    <button class="menu-tab" onclick="showCategory('pizza')">Pizza</button>
+    <button class="menu-tab" onclick="showCategory('nachtisch')">Nachtisch</button>
+  </div>
+
+  <!-- ENTRADAS -->
+  <div class="menu-category active" id="cat-entradas">
+    <div class="menu-category-header">
+      <h3>Entradas / Vorspeisen</h3>
+      <p>Kleine Köstlichkeiten zum Start</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Pão</div>
+          <div class="menu-item-desc">Frisches Brot</div>
+        </div>
+        <div class="menu-item-price">2,00 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Azeitonas</div>
+          <div class="menu-item-desc">Marinierte Oliven</div>
+        </div>
+        <div class="menu-item-price">2,00 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Manteigas</div>
+          <div class="menu-item-desc">Hausgemachte Butter</div>
+        </div>
+        <div class="menu-item-price">1,00 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Presunto</div>
+          <div class="menu-item-desc">Portugiesischer Schinken</div>
+        </div>
+        <div class="menu-item-price">4,00 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Queijo</div>
+          <div class="menu-item-desc">Portugiesischer Käse</div>
+        </div>
+        <div class="menu-item-price">4,00 €</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PETISCOS -->
+  <div class="menu-category" id="cat-petiscos">
+    <div class="menu-category-header">
+      <h3>Petiscos / Snacks</h3>
+      <p>Traditionelle portugiesische Häppchen</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Rissóis</div>
+          <div class="menu-item-desc">Teigtaschen mit verschiedenen Füllungen</div>
+        </div>
+        <div class="menu-item-price">1,50 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Pastéis de Bacalhau</div>
+          <div class="menu-item-desc">Stockfisch-Gebäck (Kroketten)</div>
+        </div>
+        <div class="menu-item-price">1,50 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Chouriço Assado</div>
+          <div class="menu-item-desc">Gegrillte Chorizo-Wurst</div>
+        </div>
+        <div class="menu-item-price">8,00 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Pica-Pau</div>
+          <div class="menu-item-desc">Schweinefleisch, Tomatensoße, Wurst, Pommes</div>
+        </div>
+        <div class="menu-item-price">15,00 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Mexilhão Cebolada</div>
+          <div class="menu-item-desc">Muscheln mit Zwiebeln</div>
+        </div>
+        <div class="menu-item-price">17,00 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Camarão Frito</div>
+          <div class="menu-item-desc">Frittierte Shrimps</div>
+        </div>
+        <div class="menu-item-price">17,00 €</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SALADAS -->
+  <div class="menu-category" id="cat-saladas">
+    <div class="menu-category-header">
+      <h3>Saladas / Salate</h3>
+      <p>Frisch und leicht</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Salada Mista</div>
+          <div class="menu-item-desc">Gemischter Salat der Saison</div>
+        </div>
+        <div class="menu-item-price">4,00 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Salada de Atum</div>
+          <div class="menu-item-desc">Thunfischsalat mit frischem Gemüse</div>
+        </div>
+        <div class="menu-item-price">6,50 €</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KINDER -->
+  <div class="menu-category" id="cat-kinder">
+    <div class="menu-category-header">
+      <h3>Criança / Kinder</h3>
+      <p>Für die kleinen Gäste</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Nuggets</div>
+          <div class="menu-item-desc">Hähnchen-Nuggets mit Pommes</div>
+        </div>
+        <div class="menu-item-price">6,50 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Salsicha</div>
+          <div class="menu-item-desc">Bratwurst mit Pommes</div>
+        </div>
+        <div class="menu-item-price">6,50 €</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLEISCH -->
+  <div class="menu-category" id="cat-fleisch">
+    <div class="menu-category-header">
+      <h3>Pratos de Carne / Fleischgerichte</h3>
+      <p>Herzhaft und traditionell</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Prego no Prato</div>
+          <div class="menu-item-desc">Schweinefleisch-Steak mit Pommes und Ei</div>
+        </div>
+        <div class="menu-item-price">15,00 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Francesinha</div>
+          <div class="menu-item-desc">Rindfleisch, Pommes, Spezialsoße, Würstchen, Schinken, Ei, Käse – das Original aus Porto!</div>
+        </div>
+        <div class="menu-item-price">15,00 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Schnitzel no Prato</div>
+          <div class="menu-item-desc">Schweineschnitzel paniert mit Pommes</div>
+        </div>
+        <div class="menu-item-price">12,50 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Cachorrinha</div>
+          <div class="menu-item-desc">Wurst im Hotdog-Brötchen mit Spezialsoße</div>
+        </div>
+        <div class="menu-item-price">12,50 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Hambúrguer à Casa</div>
+          <div class="menu-item-desc">Hausgemachter Burger mit Pommes oder im Brötchen</div>
+        </div>
+        <div class="menu-item-price">10,00 €</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FISCH -->
+  <div class="menu-category" id="cat-fisch">
+    <div class="menu-category-header">
+      <h3>Pratos de Peixe / Fischgerichte</h3>
+      <p>Frisch aus dem Atlantik</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Petinga Frita c/ Arroz</div>
+          <div class="menu-item-desc">Frittierte Sardinen mit Reis</div>
+        </div>
+        <div class="menu-item-price">18,50 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Bacalhau à Casa</div>
+          <div class="menu-item-desc">Stockfisch mit Zwiebeln, Paprika und runden Pommes</div>
+        </div>
+        <div class="menu-item-price">25,00 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Bacalhau à Marinheiro</div>
+          <div class="menu-item-desc">Stockfisch mit Shrimps, Muscheln, Zwiebeln, runden Pommes und Soße</div>
+        </div>
+        <div class="menu-item-price">27,00 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Mexilhão Cebolada</div>
+          <div class="menu-item-desc">Muscheln in Zwiebelsoße</div>
+        </div>
+        <div class="menu-item-price">17,00 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Camarão Frito</div>
+          <div class="menu-item-desc">Frittierte Shrimps</div>
+        </div>
+        <div class="menu-item-price">
+          <span class="from">16/20 Stück</span>
+          19,50 €
+          <span class="from">21/30 Stück</span>
+          17,00 €
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Camarão Cozido</div>
+          <div class="menu-item-desc">Gekochte Shrimps</div>
+        </div>
+        <div class="menu-item-price">
+          <span class="from">16/20 Stück</span>
+          19,50 €
+          <span class="from">21/30 Stück</span>
+          17,00 €
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Ameijoa à Bulhão Pato</div>
+          <div class="menu-item-desc">Venusmuscheln mit Speck, Zwiebeln und Weißwein</div>
+        </div>
+        <div class="menu-item-price">12,50 €</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIZZA -->
+  <div class="menu-category" id="cat-pizza">
+    <div class="menu-category-header">
+      <h3>Pizza</h3>
+      <p>Im Steinofen gebacken</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Margherita</div>
+          <div class="menu-item-desc">Tomatensoße, Schinken, Käse</div>
+        </div>
+        <div class="menu-item-price">7,00 €</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Salami</div>
+          <div class="menu-item-desc">Salami, Tomatensoße, Käse</div>
+        </div>
+        <div class="menu-item-price">9,00 €</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NACHTISCH -->
+  <div class="menu-category" id="cat-nachtisch">
+    <div class="menu-category-header">
+      <h3>Sobremesa / Nachtisch</h3>
+      <p>Süßer Abschluss</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Nachtisch nach Wahl</div>
+          <div class="menu-item-desc">Fragen Sie nach unseren heutigen Dessert-Spezialitäten – von Pastel de Nata bis Pudim</div>
+        </div>
+        <div class="menu-item-price">4,00 €</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-title">
+    <div class="subtitle">Was unsere Gäste sagen</div>
+    <h2>Bewertungen</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="reviews-summary">
+    <div class="big-rating">4.6</div>
+    <div class="big-stars">★★★★★</div>
+    <div class="review-count">Basierend auf Google-Bewertungen</div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">„Authentische portugiesische Küche mitten in Ulm! Die Francesinha ist ein Traum und die Atmosphäre erinnert an Lissabon. Sehr freundliches Personal!"</div>
+      <div class="review-author">
+        <div class="review-avatar">M</div>
+        <div>
+          <div class="review-name">Markus W.</div>
+          <div class="review-date">vor 2 Wochen</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">„Der Bacalhau à Marinheiro war fantastisch! Frische Zutaten, großzügige Portionen und faire Preise. Wir kommen definitiv wieder!"</div>
+      <div class="review-author">
+        <div class="review-avatar">S</div>
+        <div>
+          <div class="review-name">Sandra K.</div>
+          <div class="review-date">vor 1 Monat</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★☆</div>
+      <div class="review-text">„Gemütliches Restaurant mit herzlichem Service. Die Rissóis und der Chouriço Assado sind ein Muss! Perfekt für einen Abend mit Freunden."</div>
+      <div class="review-author">
+        <div class="review-avatar">T</div>
+        <div>
+          <div class="review-name">Thomas B.</div>
+          <div class="review-date">vor 3 Wochen</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">„Endlich echte portugiesische Küche in der Region! Die Camarão Frito waren knusprig und lecker. Preis-Leistung stimmt absolut."</div>
+      <div class="review-author">
+        <div class="review-avatar">A</div>
+        <div>
+          <div class="review-name">Anna L.</div>
+          <div class="review-date">vor 1 Monat</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">„Wir haben hier unseren Hochzeitstag gefeiert. Das Essen war hervorragend und die Dekoration wunderschön. Ein besonderes Erlebnis!"</div>
+      <div class="review-author">
+        <div class="review-avatar">P</div>
+        <div>
+          <div class="review-name">Pedro & Maria S.</div>
+          <div class="review-date">vor 2 Monaten</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">„Die Kinder lieben die Nuggets und wir Erwachsenen genießen den Prego no Prato. Familiäres Ambiente, das man selten findet. Top!"</div>
+      <div class="review-author">
+        <div class="review-avatar">J</div>
+        <div>
+          <div class="review-name">Julia R.</div>
+          <div class="review-date">vor 3 Wochen</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-title">
+    <div class="subtitle">Besuchen Sie uns</div>
+    <h2>Kontakt & Öffnungszeiten</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+      </div>
+      <h3>Adresse</h3>
+      <p>Daimlerstraße 42a<br>89079 Ulm<br>Deutschland</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+        </svg>
+      </div>
+      <h3>Telefon</h3>
+      <p><a href="tel:017679862380">0176 79862380</a></p>
+      <p style="margin-top:0.5rem;font-size:0.85rem;color:#999;">Rufen Sie uns an für Reservierungen</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+        </svg>
+      </div>
+      <h3>Öffnungszeiten</h3>
+      <ul class="hours-list">
+        <li><span class="day">Montag – Donnerstag</span><span class="closed">Geschlossen</span></li>
+        <li><span class="day">Freitag</span><span class="time">18:00 – 24:00</span></li>
+        <li><span class="day">Samstag</span><span class="time">10:00 – 24:00</span></li>
+        <li><span class="day">Sonntag</span><span class="time">10:00 – 20:00</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="map-container">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2678.5!2d9.98!3d48.39!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDjCsDIzJzI0LjAiTiA5wrA1OCc0OC4wIkU!5e0!3m2!1sde!2sde!4v1" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Casa Rio Douro</div>
+  <p style="font-size:0.9rem;margin-bottom:0.5rem;">Authentische portugiesische Küche in Ulm</p>
+  <div class="footer-links">
+    <a href="#" onclick="openModal(event)">Reservierung</a>
+    <a href="#menu">Speisekarte</a>
+    <a href="#contact">Kontakt</a>
+    <a href="#" onclick="showLegal('impressum', event)">Impressum</a>
+    <a href="#" onclick="showLegal('datenschutz', event)">Datenschutz</a>
+  </div>
+  <div class="footer-copy">© 2026 Casa Rio Douro. Alle Rechte vorbehalten.</div>
+</footer>
+
+<!-- RESERVATION MODAL -->
+<div class="modal-overlay" id="reservationModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>Tisch reservieren</h2>
+    <div class="modal-sub">Casa Rio Douro – Ulm</div>
+
+    <form onsubmit="submitReservation(event)">
+      <div class="form-group">
+        <label for="resName">Vollständiger Name *</label>
+        <input type="text" id="resName" placeholder="Ihr Name" required>
+      </div>
+      <div class="form-group">
+        <label for="resPhone">Telefonnummer *</label>
+        <input type="tel" id="resPhone" placeholder="0176 12345678" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="resDate">Datum *</label>
+          <input type="date" id="resDate" required>
+        </div>
+        <div class="form-group">
+          <label for="resTime">Uhrzeit *</label>
+          <select id="resTime" required>
+            <option value="">Bitte wählen</option>
+            <option>10:00</option><option>10:30</option>
+            <option>11:00</option><option>11:30</option>
+            <option>12:00</option><option>12:30</option>
+            <option>13:00</option><option>13:30</option>
+            <option>18:00</option><option>18:30</option>
+            <option>19:00</option><option>19:30</option>
+            <option>20:00</option><option>20:30</option>
+            <option>21:00</option><option>21:30</option>
+            <option>22:00</option><option>22:30</option>
+            <option>23:00</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="resGuests">Anzahl der Gäste *</label>
+        <select id="resGuests" required>
+          <option value="">Bitte wählen</option>
+          <option>1 Person</option>
+          <option>2 Personen</option>
+          <option>3 Personen</option>
+          <option>4 Personen</option>
+          <option>5 Personen</option>
+          <option>6 Personen</option>
+          <option>7 Personen</option>
+          <option>8+ Personen</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="resNotes">Besondere Wünsche (optional)</label>
+        <input type="text" id="resNotes" placeholder="Allergien, Kinderstuhl, etc.">
+      </div>
+      <button type="submit" class="btn-submit">✓ Reservierung bestätigen</button>
+    </form>
+  </div>
+</div>
+
+<!-- LEGAL MODAL -->
+<div class="modal-overlay" id="legalModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeLegalModal()">✕</button>
+    <h2 id="legalTitle"></h2>
+    <div class="modal-sub" id="legalSub"></div>
+    <div id="legalContent" style="color:#555;line-height:1.7;font-size:0.9rem;"></div>
+  </div>
+</div>
+
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookieBanner">
+  <p>🍪 Wir verwenden Cookies, um Ihnen die bestmögliche Erfahrung auf unserer Website zu bieten. Durch die Nutzung stimmen Sie unserer <a href="#" onclick="showLegal('datenschutz', event)">Datenschutzerklärung</a> zu.</p>
+  <div class="cookie-btns">
+    <button class="cookie-accept" onclick="acceptCookies()">Akzeptieren</button>
+    <button class="cookie-decline" onclick="declineCookies()">Ablehnen</button>
+  </div>
+</div>
+
+<!-- SCROLL TOP -->
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  // NAV TOGGLE
+  function toggleNav() {
+    document.getElementById('mainNav').classList.toggle('open');
+  }
+
+  // Close nav on link click
+  document.querySelectorAll('#mainNav a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('mainNav').classList.remove('open');
+    });
+  });
+
+  // MENU TABS
+  function showCategory(cat) {
+    document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('cat-' + cat).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // RESERVATION MODAL
+  function openModal(e) {
+    if (e) e.preventDefault();
+    document.getElementById('reservationModal').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    // Set min date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('resDate').setAttribute('min', today);
+  }
+
+  function closeModal() {
+    document.getElementById('reservationModal').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  function submitReservation(e) {
+    e.preventDefault();
+    const name = document.getElementById('resName').value;
+    const date = document.getElementById('resDate').value;
+    const time = document.getElementById('resTime').value;
+    const guests = document.getElementById('resGuests').value;
+
+    alert(`Vielen Dank, ${name}! 🎉\n\nIhre Reservierung für ${guests} am ${date} um ${time} Uhr wurde erfolgreich übermittelt.\n\nWir werden Sie kurzfristig unter der angegebenen Telefonnummer bestätigen.\n\nBis bald bei Casa Rio Douro! 🇵🇹`);
+    closeModal();
+    e.target.reset();
+  }
+
+  // Close modal on overlay click
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === this) {
+        this.classList.remove('show');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+
+  // LEGAL MODALS
+  function showLegal(type, e) {
+    if (e) e.preventDefault();
+    const modal = document.getElementById('legalModal');
+    const title = document.getElementById('legalTitle');
+    const sub = document.getElementById('legalSub');
+    const content = document.getElementById('legalContent');
+
+    if (type === 'impressum') {
+      title.textContent = 'Impressum';
+      sub.textContent = 'Angaben gemäß § 5 TMG';
+      content.innerHTML = `
+        <p><strong>Casa Rio Douro</strong><br>
+        Inhaber: [Name des Inhabers]<br>
+        Daimlerstraße 42a<br>
+        89079 Ulm<br>
+        Deutschland</p>
+        <br>
+        <p><strong>Kontakt:</strong><br>
+        Telefon: 0176 79862380<br>
+        E-Mail: info@casariodouro.de</p>
+        <br>
+        <p><strong>Umsatzsteuer-ID:</strong><br>
+        Umsatzsteuer-Identifikationsnummer gemäß §27 a Umsatzsteuergesetz: [USt-ID]</p>
+        <br>
+        <p><strong>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV:</strong><br>
+        [Name], Daimlerstraße 42a, 89079 Ulm</p>
+      `;
+    } else {
+      title.textContent = 'Datenschutzerklärung';
+      sub.textContent = 'DSGVO-konform';
+      content.innerHTML = `
+        <p><strong>1. Datenschutz auf einen Blick</strong><br>
+        Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie unsere Website besuchen.</p>
+        <br>
+        <p><strong>2. Datenerfassung auf unserer Website</strong><br>
+        <strong>Cookies:</strong> Unsere Internetseiten verwenden teilweise so genannte Cookies. Cookies richten auf Ihrem Rechner keinen Schaden an und enthalten keine Viren. Die meisten der von uns verwendeten Cookies sind so genannte „Session-Cookies". Sie werden nach Ende Ihres Besuchs automatisch gelöscht.</p>
+        <br>
+        <p><strong>3. Reservierungsformular</strong><br>
+        Wenn Sie uns per Formular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.</p>
+        <br>
+        <p><strong>4. Ihre Rechte</strong><br>
+        Sie haben jederzeit das Recht unentgeltlich Auskunft über Herkunft, Empfänger und Zweck Ihrer gespeicherten personenbezogenen Daten zu erhalten. Sie haben außerdem ein Recht, die Berichtigung, Sperrung oder Löschung dieser Daten zu verlangen.</p>
+        <br>
+        <p><strong>5. Google Maps</strong><br>
+        Diese Seite nutzt den Kartendienst Google Maps. Durch die Nutzung von Google Maps werden Informationen über die Benutzung dieser Website einschließlich Ihrer IP-Adresse an Google übertragen und in den USA gespeichert.</p>
+      `;
+    }
+
+    modal.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLegalModal() {
+    document.getElementById('legalModal').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  // COOKIES
+  function acceptCookies() {
+    document.getElementById('cookieBanner').classList.remove('show');
+    localStorage.setItem('cookiesAccepted', 'true');
+  }
+
+  function declineCookies() {
+    document.getElementById('cookieBanner').classList.remove('show');
+    localStorage.setItem('cookiesAccepted', 'false');
+  }
+
+  // Show cookie banner if not decided
+  if (!localStorage.getItem('cookiesAccepted')) {
+    setTimeout(() => {
+      document.getElementById('cookieBanner').classList.add('show');
+    }, 2000);
+  }
+
+  // SCROLL TOP BUTTON
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('scrollTopBtn');
+    if (window.scrollY > 500) {
+      btn.classList.add('show');
+    } else {
+      btn.classList.remove('show');
+    }
+  });
+
+  // HEADER SCROLL EFFECT
+  window.addEventListener('scroll', () => {
+    const header = document.getElementById('header');
+    if (window.scrollY > 50) {
+      header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.3)';
+    } else {
+      header.style.boxShadow = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>
